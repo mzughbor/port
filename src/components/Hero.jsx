@@ -2,7 +2,13 @@ import { useEffect, useState } from 'react'
 import portfolio from '../data/portfolioData.json'
 
 const { profile } = portfolio;
-const titles = [`${profile.title} in the morning`, 'AI Engineer in the evening']
+
+const titles = [
+    `${profile.title} specializing in modern React, Next.js, and Node.js ecosystems.`,
+    'Full-Stack Developer architecting high-throughput Django backends & robust APIs.',
+    'Engineering production-ready web products through AI-accelerated workflows.'
+];
+
 const heroImages = [
     `${import.meta.env.BASE_URL}hero-img.jpg`,
     "https://images.squarespace-cdn.com/content/v1/54fc8146e4b02a22841f4df7/1691283428315-VWR67Y8VIS5FNV778EPC/Art_of_Alex_Alice_2.jpg",
@@ -23,6 +29,8 @@ const heroImages = [
     "https://images.squarespace-cdn.com/content/v1/54fc8146e4b02a22841f4df7/1693654380197-J7F8Z3QGZEQX3PO36QJ3/Art_of_Alex_Alice_42.jpg",
     "https://images.squarespace-cdn.com/content/v1/54fc8146e4b02a22841f4df7/1693654380197-J7F8Z3QGZEQX3PO36QJ3/Art_of_Alex_Alice_100.jpg",
 ]
+
+const heroDescription = "Bridging the gap between robust system architecture and seamless user experiences. Focused on database optimization, clean code reviews, and high-performance deployments that scale smoothly under real-world traffic.";
 
 function TypingTitle() {
     const [visibleTitle, setVisibleTitle] = useState(titles[0])
@@ -143,8 +151,9 @@ export default function Hero() {
                         <TypingTitle />
                     </h1>
                     <p className="mt-5 max-w-2xl text-base font-normal leading-relaxed text-white sm:mt-6 sm:text-lg lg:text-xl">
-                        {profile.tagline}
+                        {heroDescription}
                     </p>
+                
                     <div className="mt-8 flex flex-wrap gap-3">
                         <a
                             href="#projects"
