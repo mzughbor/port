@@ -23,6 +23,26 @@ try {
 
   await writeFile(indexPath, html.replace(root, `<div id="root">${markup}</div>`))
 
+  const aboutMarkup = renderToString(createElement(App, { aboutPage: true }))
+  const aboutDirectory = resolve('dist', 'about')
+  const aboutIndex = resolve(aboutDirectory, 'index.html')
+  const aboutUrl = 'https://mzughbor.com/about/'
+  const aboutTitle = 'About Mahmoud Zughbor | Full-Stack Software Engineer'
+  const aboutDescription = 'Learn about Mahmoud Zughbor — full-stack engineer with many years of experience building React, Django, and production-ready web products.'
+  const escapeHtml = (value) => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;')
+
+  const aboutHtml = html
+    .replace(root, `<div id="root">${aboutMarkup}</div>`)
+    .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(aboutTitle)}</title>`)
+    .replace(/<meta\s+name="description"[\s\S]*?\/>/, `<meta name="description" content="${escapeHtml(aboutDescription)}" />`)
+    .replace(/<link rel="canonical" href="[^"]+"\s*\/>/, `<link rel="canonical" href="${aboutUrl}" />`)
+    .replace(/<meta\s+property="og:title"[\s\S]*?\/>/, `<meta property="og:title" content="${escapeHtml(aboutTitle)}" />`)
+    .replace(/<meta\s+property="og:description"[\s\S]*?\/>/, `<meta property="og:description" content="${escapeHtml(aboutDescription)}" />`)
+    .replace(/<meta\s+property="og:url"[^>]*\/>/, `<meta property="og:url" content="${aboutUrl}" />`)
+
+  await mkdir(aboutDirectory, { recursive: true })
+  await writeFile(aboutIndex, aboutHtml)
+
   for (const project of portfolio.projects.filter((item) => item.caseStudy)) {
     const projectMarkup = renderToString(createElement(App, { projectSlug: project.slug }))
     const projectDirectory = resolve('dist', project.detailPath)
@@ -31,7 +51,6 @@ try {
     const screenshotUrl = `https://mzughbor.com/${project.caseStudy.screenshots[0].src}`
     const title = `${project.caseStudy.title} | Project Case Study | Mahmoud Zughbor`
     const description = project.caseStudy.summary
-    const escapeHtml = (value) => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;')
     const schema = JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'CreativeWork',

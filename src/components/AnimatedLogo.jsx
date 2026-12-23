@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 
-const logoFiles = [
+const defaultLogoFiles = [
     'white-original-mzughbor.gif',
     '1.gif',
     '2.gif',
@@ -11,11 +11,21 @@ const logoFiles = [
     'darkMode-logo-purpule+yellow-transparent.gif',
 ]
 
+const transparentLogoFiles = [
+    'lightMode-logo-purpule-transparent.gif',
+    'darkMode-logo-coloerd-transparent.gif',
+    'darkMode-logo-purpule+yellow-transparent.gif',
+]
+
 const logoPath = `${import.meta.env.BASE_URL}logos/`
 const logoPassDuration = 5010
 const crossfadeDuration = 450
 
-export default function AnimatedLogo() {
+export default function AnimatedLogo({ transparentOnly = false }) {
+    const logoFiles = useMemo(
+        () => (transparentOnly ? transparentLogoFiles : defaultLogoFiles),
+        [transparentOnly],
+    )
     const [activeIndex, setActiveIndex] = useState(0)
     const [loadedIndex, setLoadedIndex] = useState(null)
     const [previousIndex, setPreviousIndex] = useState(null)
@@ -76,7 +86,7 @@ export default function AnimatedLogo() {
             window.clearTimeout(passTimer)
             nextLogo.onload = null
         }
-    }, [activeIndex, loadedIndex])
+    }, [activeIndex, loadedIndex, logoFiles])
 
     const activeLogo = logoFiles[activeIndex]
 
@@ -92,7 +102,7 @@ export default function AnimatedLogo() {
                 />
             )}
             <img
-                key={activeLogo}
+                key={`${transparentOnly ? 'transparent' : 'default'}-${activeLogo}`}
                 src={`${logoPath}${activeLogo}`}
                 alt=""
                 width="487"
